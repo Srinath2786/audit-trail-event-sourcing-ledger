@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: audit-trail-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false        # paste your Atlas connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false        # your Vercel URL, e.g. https://audit-trail.vercel.app
+      - key: ADMIN_EMAIL
+        sync: false        # the email that should become ADMIN when it registers
